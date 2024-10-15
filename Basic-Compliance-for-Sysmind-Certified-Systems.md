@@ -1,0 +1,22 @@
+### Professional Compliance Policy for Access and Identity Management
+
+The goal of this policy is to establish clear standards for managing access and identity on systems, focusing on critical areas such as file permissions, authentication mechanisms, and service configurations. Ensuring that systems comply with these standards helps prevent unauthorized access and protects sensitive data. Below is a detailed breakdown of key compliance criteria required for Level 1 certification.
+
+#### 1. **Configuration File Permissions**
+It is crucial to define which files are accessible to various users on a system. Proper permissions should be set for configuration files, especially those containing sensitive information such as passwords for services on a typical Linux host. The `/etc/` directory, which houses configuration files, should have restricted access so that only authorized users can view or modify them. Any exceptions to this rule must be documented with a list of accepted risks, providing a clear justification for why certain files may be accessible to more users, if necessary, to meet operational requirements.
+
+#### 2. **SSHD Configuration**
+To ensure secure remote access, the SSH daemon (`SSHD`) must be configured to disallow root logins using a password. Only SSH key-based authentication should be permitted for the root account. Furthermore, `X11` forwarding must be disabled to prevent unnecessary exposure of graphical sessions over SSH. The SSH service should operate on the default port 22 across all interfaces, ensuring a standardized configuration and avoiding complications introduced by custom port settings.
+
+#### 3. **Sudoers File Restrictions**
+The `sudoers` file, which controls user access to elevated privileges, must restrict the use of `NOPASSWD` (allowing users to execute commands without a password) to the admin group. Even within the admin group, this should only apply to specific, clearly defined commands rather than blanket access. The use of `Host_Groups` within `sudoers` is discouraged, as modern configuration management tools eliminate the need for this approach. Instead, `Command_Groups` should be employed to limit the scope of commands available to non-admin users. Additionally, each access rule in the `sudoers` file must be accompanied by structured comments explaining the reason for granting the specific permissions, ensuring transparency and ease of auditability.
+
+#### 4. **PAM Configuration and Authentication Policies**
+The Pluggable Authentication Module (PAM) system, responsible for authentication and authorization in Linux, must enforce password-based authentication for users. This includes integrating modules such as `cracklib` to enforce password complexity requirements and prevent weak passwords. For Level 1 certification, local authentication is sufficient, meaning configurations that rely on `SSSD` or LDAP-based authentication are not required. However, if `SSSD` or LDAP is detected during the compliance check, the system will be evaluated against stricter Level 2 standards. In Level 2, no `NOPASSWD` privileges are permitted in `sudoers` for any user, except in cases where individual service accounts require specific commands to operate. Even in such cases, these permissions must be narrowly defined and must exclude any command-line interpreters such as `bash`, `zsh`, or `csh` to prevent unauthorized command execution.
+
+#### 5. **User Directory Structure and Disk Quotas**
+For enhanced organization and control, user home directories should be created in `/Users/` rather than the traditional `/home/` directory. For Level 2 certification, disk quotas must be implemented to prevent users from consuming excessive disk space. Each user must have either `zsh` or `bash` configured as their shell, while system accounts should use `/bin/nologin` to restrict unnecessary access. Additionally, a minimum of 10GB of disk space must be available to users in the `/Users/` location, with at least 2GB of free space required at all times to meet compliance standards. This ensures that sufficient resources are available for user operations without overwhelming the system.
+
+#### Conclusion
+
+By following these detailed guidelines, systems can achieve Level 1 or Level 2 certification, ensuring compliance with access and identity management standards. These configurations minimize the risk of unauthorized access, ensure secure service operation, and provide a clear, auditable record of compliance.
