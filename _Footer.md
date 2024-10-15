@@ -1,0 +1,1 @@
+[www.thoughtparameters.com](https://www.thoughtparameters.com)
